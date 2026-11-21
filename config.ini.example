@@ -1,0 +1,13 @@
+[database]
+host = "127.0.0.1"
+port = "3306"
+name = "parceltrack"
+user = "root"
+password = ""
+
+[app]
+base_url = "/parceltrack/public"
+timezone = "Asia/Kuala_Lumpur"
+
+[maintenance]
+proofs_dir = "C:/xampp/parceltrack-private/proofs"
