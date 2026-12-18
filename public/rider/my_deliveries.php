@@ -39,6 +39,7 @@ top('My Deliveries');
                     <th>Address</th>
                     <th>Weight (kg)</th>
                     <th>Status</th>
+                    <th>Action</th>
                 </tr>
             </thead>
 
@@ -51,6 +52,25 @@ top('My Deliveries');
                         <td><?= esc($parcel['recipient_address']) ?></td>
                         <td><?= esc((string) $parcel['weight_kg']) ?></td>
                         <td><?= esc($parcel['current_status']) ?></td>
+
+                        <td>
+                            <?php if (in_array(
+                                $parcel['current_status'],
+                                ['Assigned', 'Out for Delivery'],
+                                true
+                            )): ?>
+                                <a href="<?= esc(
+                                    app_url(
+                                        'rider/update_status.php?id=' .
+                                        (int) $parcel['parcel_id']
+                                    )
+                                ) ?>">
+                                    Update Status
+                                </a>
+                            <?php else: ?>
+                                <span>Completed</span>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
